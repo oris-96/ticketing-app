@@ -186,6 +186,8 @@ build notes `infra/org/budgets-and-analyzer/README.md`.
 - What's sensitive here isn't secret keys (none were in the repo) but **reconnaissance value**: IDs + usernames + "here's the accepted risk" = an attacker's map.
 - Kept on purpose: policy contents and design reasoning (security shouldn't depend on hiding how it works), the generic `breakglass` name, the domain (public once live).
 - Commits use GitHub's noreply email, so my real address isn't in history.
+- Published as a **public** repo: https://github.com/oris-96/ticketing-app (2026-11-27). GitHub secret scanning and push protection
+  are on (push protection blocks a push that contains a recognised secret). Dependabot security updates are off; decide whether to enable them.
 - [ ] Drill (Phase 4): check the GitHub OIDC role's finding and conditions before first use
 
 ## Checkpoint answers (my words → corrections)
