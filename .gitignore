@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+.pytest_cache/
+.terraform/
+*.tfstate*
+
+# OS / Terraform extras
+.DS_Store
+*.tfplan
+crash.log
+
+# Real account IDs, usernames etc. behind the doc placeholders
+private/

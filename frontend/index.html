@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sign in / create account -->
+  <main id="auth-view" class="auth" hidden>
+    <div class="auth-card">
+      <h1 class="brand">Ticket desk</h1>
+      <p class="muted">Track issues from report to resolution.</p>
+      <div class="segmented" role="tablist">
+        <button type="button" role="tab" id="tab-login" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false">Create account</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label id="name-field" hidden>Full name
+          <input name="full_name" autocomplete="name" maxlength="120">
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
+        </label>
+        <p class="form-error" id="auth-error" role="alert"></p>
+        <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Main app -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <h1 class="brand">Ticket desk</h1>
+      <div class="topbar-right">
+        <span id="whoami" class="muted"></span>
+        <button class="btn ghost" id="logout">Sign out</button>
+      </div>
+    </header>
+
+    <nav class="status-tabs" aria-label="Filter by status" id="status-tabs"></nav>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search titles and descriptions" aria-label="Search tickets">
+      <select id="priority-filter" aria-label="Filter by priority">
+        <option value="">Any priority</option>
+        <option value="urgent">Urgent</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <label class="check"><input type="checkbox" id="mine"> Assigned to me</label>
+      <button class="btn primary" id="new-ticket">New ticket</button>
+    </div>
+
+    <div class="workspace">
+      <section class="list-pane" aria-label="Tickets">
+        <ul id="ticket-list" class="ticket-list"></ul>
+      </section>
+      <section class="detail-pane" id="detail" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <!-- New ticket dialog -->
+  <dialog id="new-dialog">
+    <form id="new-form" method="dialog" novalidate>
+      <h2>New ticket</h2>
+      <label>Title
+        <input name="title" required minlength="3" maxlength="200" placeholder="What's wrong, in one line">
+      </label>
+      <label>Description
+        <textarea name="description" rows="5" maxlength="10000" placeholder="Steps to reproduce, what you expected, what happened"></textarea>
+      </label>
+      <div class="row">
+        <label>Priority
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </label>
+        <label>Assignee
+          <select name="assignee_id" id="new-assignee"></select>
+        </label>
+      </div>
+      <p class="form-error" id="new-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="new-cancel">Cancel</button>
+        <button class="btn primary" type="submit" value="create">Open ticket</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

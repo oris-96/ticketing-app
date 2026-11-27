@@ -1,0 +1,18 @@
+{
+  "Rules": [
+    {
+      "ID": "expire-logs-after-1-year",
+      "Status": "Enabled",
+      "Filter": {},
+      "Expiration": { "Days": 365 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 90 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    },
+    {
+      "ID": "clean-up-leftover-delete-markers",
+      "Status": "Enabled",
+      "Filter": {},
+      "Expiration": { "ExpiredObjectDeleteMarker": true }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "resourceType": { "eq": ["AWS::IAM::Role"] },
+  "resource": { "contains": [":role/aws-reserved/sso.amazonaws.com/"] },
+  "principal.Federated": { "contains": [":saml-provider/AWSSSO_"] },
+  "isPublic": { "eq": ["false"] }
+}
